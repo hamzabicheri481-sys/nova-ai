@@ -6,15 +6,15 @@ NEXORA is an Arabic-first, mobile-friendly market education and technical-analys
 
 - Arabic, mobile-first trading analysis interface
 - TradingView embedded chart with selectable symbols: XAU/USD, EUR/USD, GBP/USD and BTC/USDT
-- AI-assisted educational analysis based on user-entered market notes
+- AI-assisted educational analysis based on user-entered notes and uploaded chart screenshots (PNG, JPEG, WEBP; max 4 MB)
 - Basic account-risk calculator
 - Risk, privacy and product disclaimers
 
 ## Deployment
 
-The workflow in `.github/workflows/deploy.yml` deploys the repository root to GitHub Pages whenever `main` changes. Check **Actions** and **Settings → Pages** for deployment status.
+The workflow in `.github/workflows/deploy.yml` deploys the static repository site to GitHub Pages whenever `main` changes. This workflow does **not** deploy the Cloudflare Worker. Check **Actions** and **Settings → Pages** for the latest Pages deployment result.
 
-Current Pages URL: https://hamzabicheri481-sys.github.io/nova-ai/
+Configured Pages URL: https://hamzabicheri481-sys.github.io/nova-ai/
 
 ## AI backend (Cloudflare Worker + Gemini)
 
@@ -24,7 +24,7 @@ The backend code is in `worker.js`. It exposes:
 
 Setup:
 1. Open Cloudflare **Workers & Pages**.
-2. Deploy `worker.js` as the Worker named `nova-ai`. You can deploy manually from Cloudflare, or configure the optional GitHub Actions deployment below.
+2. Deploy `worker.js` manually from the Cloudflare dashboard as the Worker named `nova-ai`. The repository does not contain an automated Cloudflare Worker deployment workflow.
 3. Add a Worker secret named `GEMINI_API_KEY` using a key created in Google AI Studio. Never put this secret in the repository, website HTML, or a public message.
 4. The website currently calls `https://nova-ai.hamzabicheri481.workers.dev`, configured in `index.html`.
 
@@ -34,7 +34,7 @@ The browser sends requests only to the Worker. The Gemini key remains server-sid
 
 - The AI analysis uses only the information typed by the visitor. It does not independently fetch live market prices or news.
 - Chart prices and availability are provided by the embedded TradingView widget and may be delayed or subject to provider conditions.
-- Uploading chart screenshots, user accounts, saved analysis history, payment processing, paid subscriptions and automated trial enforcement are not implemented.
+- User accounts, saved analysis history, payment processing, paid subscriptions and automated trial enforcement are not implemented.
 - The risk calculator is a simple educational calculation, not a position-sizing recommendation.
 - Do not accept payments or advertise paid features as active until payment, account, privacy, terms and support workflows are implemented and tested.
 - NEXORA provides general educational information, not personalized investment advice or guaranteed trade signals. Check licensing and regulatory requirements before offering regulated investment recommendations in any target country.
@@ -42,6 +42,8 @@ The browser sends requests only to the Worker. The Gemini key remains server-sid
 ## Security
 
 Never commit API keys, passwords, account credentials or private tokens. Keep provider secrets in Cloudflare Worker secrets.
+
+The Worker currently uses its Origin check for CORS only; this is not authentication. The current endpoints do not implement per-user quotas or rate limiting, so add server-side abuse controls before exposing the AI service as a paid public product.
 
 
 ## Subscription system — planned, not active
