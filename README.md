@@ -1,6 +1,6 @@
 # NEXORA — AI Market Intelligence
 
-NEXORA is an Arabic-first, mobile-friendly market education and technical-analysis interface. The current public site is deployed through GitHub Pages.
+NEXORA is an Arabic-first, mobile-friendly market education and technical-analysis interface. The repository is configured to publish the static site through GitHub Pages; verify the latest Actions run before assuming a recent change is live.
 
 ## Current website features
 
@@ -32,7 +32,7 @@ The browser sends requests only to the Worker. The Gemini key remains server-sid
 
 ## Important product limitations
 
-- The AI analysis uses only the information typed by the visitor. It does not independently fetch live market prices or news.
+- The AI analysis uses only visitor-supplied typed notes and uploaded chart images. It does not independently fetch live market prices or news.
 - Chart prices and availability are provided by the embedded TradingView widget and may be delayed or subject to provider conditions.
 - User accounts, saved analysis history, payment processing, paid subscriptions and automated trial enforcement are not implemented.
 - The risk calculator is a simple educational calculation, not a position-sizing recommendation.
